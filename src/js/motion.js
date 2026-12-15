@@ -1,8 +1,8 @@
 // Coopa — animaciones: scroll suave (Lenis) + GSAP ScrollTrigger.
 // Solo se ejecuta si <html> tiene la clase "motion" (JS activo y sin prefers-reduced-motion).
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import Lenis from 'lenis';
+// GSAP, ScrollTrigger y Lenis van empaquetados en src/vendor/motion-libs.js porque
+// el sitio se publica sin compilar: el navegador no puede resolver paquetes de npm.
+import { gsap, ScrollTrigger, Lenis } from '../vendor/motion-libs.js';
 
 const EASE = 'expo.out';
 

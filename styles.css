@@ -1,7 +1,7 @@
-/* Coopa — hoja de entrada. Los estilos viven en src/styles/. */
-@import '@fontsource-variable/crimson-pro/wght.css';
-@import '@fontsource-variable/crimson-pro/wght-italic.css';
-@import '@fontsource-variable/inter/wght.css';
+/* Coopa — hoja de entrada. Los estilos viven en src/styles/.
+   IMPORTANTE: el sitio se publica tal cual, sin compilar. Solo rutas relativas,
+   nada de paquetes de npm. */
+@import './src/styles/fonts.css';
 @import './src/styles/base.css';
 @import './src/styles/landing.css';
 @import './src/styles/legal.css';

@@ -1,6 +1,7 @@
 {
   "version": "0.0.1",
   "configurations": [
-    { "name": "coopa-web", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev", "--", "--port", "5183", "--strictPort"], "port": 5183 }
+    { "name": "coopa-web", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev", "--", "--port", "5183", "--strictPort"], "port": 5183 },
+    { "name": "coopa-sin-build", "runtimeExecutable": "python3", "runtimeArgs": ["-m", "http.server", "5184"], "port": 5184 }
   ]
 }
