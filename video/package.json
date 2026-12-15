@@ -1,0 +1,28 @@
+{
+  "name": "coopa-video",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Motion graphics de la landing de Coopa (Remotion)",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render:all": "node scripts/render-all.mjs",
+    "render:hero": "node scripts/render-all.mjs HeroLoop",
+    "render:pasos": "node scripts/render-all.mjs Paso1 Paso2 Paso3",
+    "render:explicativo": "node scripts/render-all.mjs Explicativo",
+    "render:vertical": "node scripts/render-all.mjs Vertical",
+    "stills": "node scripts/stills.mjs out/stills HeroLoop:0,150,250,370,419 Paso1:0,100,150 Paso2:0,30,100 Paso3:0,130 Explicativo:30,150,440,700,900,1100,1300 Vertical:30,130,300,500,700,870"
+  },
+  "dependencies": {
+    "@remotion/bundler": "4.0.550",
+    "@remotion/cli": "4.0.550",
+    "@remotion/google-fonts": "4.0.550",
+    "@remotion/renderer": "4.0.550",
+    "react": "19.0.0",
+    "react-dom": "19.0.0",
+    "remotion": "4.0.550"
+  },
+  "devDependencies": {
+    "@types/react": "19.0.0",
+    "typescript": "5.7.2"
+  }
+}

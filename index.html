@@ -1,32 +1,72 @@
 <!doctype html>
-<html lang="es">
+<html lang="es-AR">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#5B7052" />
+    <meta name="theme-color" content="#F9F9F4" />
+    <title>Coopa — Software para cooperadoras escolares de la Provincia de Buenos Aires</title>
     <meta name="description" content="Coopa centraliza comprobantes, tesorería, ventas y reportes oficiales para Cooperadoras Escolares de la Provincia de Buenos Aires. La PIA y los Libros se generan solos." />
+    <link rel="canonical" href="https://coopa.com.ar/" />
     <meta property="og:title" content="Coopa — Tu cooperadora, ordenada de una vez" />
     <meta property="og:description" content="El software para Cooperadoras Escolares de la Provincia de Buenos Aires. Comprobantes, tesorería, PIA y Libros Legales en una sola plataforma. Agendá una demo gratis." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://coopa.com.ar/" />
     <meta property="og:locale" content="es_AR" />
+    <meta property="og:site_name" content="Coopa" />
     <meta property="og:image" content="https://coopa.com.ar/og-image.png" />
     <meta property="og:image:width" content="1425" />
     <meta property="og:image:height" content="775" />
-    <meta property="og:image:alt" content="Panel de Coopa mostrando comprobantes y tesorería de una cooperadora escolar" />
+    <meta property="og:image:alt" content="Coopa — Tu cooperadora, ordenada de una vez. Agendá tu demo gratis." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Coopa — Tu cooperadora, ordenada de una vez" />
     <meta name="twitter:description" content="Comprobantes, tesorería, PIA y Libros Legales para Cooperadoras Escolares de la Provincia de Buenos Aires." />
     <meta name="twitter:image" content="https://coopa.com.ar/og-image.png" />
     <link rel="icon" type="image/svg+xml" href="src/assets/logo.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <script>
+      // Activa las animaciones solo si hay JS y el usuario no pidió menos movimiento.
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('motion');
+      }
+    </script>
     <link rel="stylesheet" href="styles.css" />
-    <title>Coopa</title>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Coopa",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web",
+        "url": "https://coopa.com.ar/",
+        "inLanguage": "es-AR",
+        "description": "Software de gestión para Asociaciones Cooperadoras Escolares de la Provincia de Buenos Aires: comprobantes, tesorería, PIA y Libros Legales.",
+        "areaServed": { "@type": "AdministrativeArea", "name": "Provincia de Buenos Aires, Argentina" },
+        "offers": {
+          "@type": "AggregateOffer",
+          "priceCurrency": "ARS",
+          "lowPrice": "42799",
+          "highPrice": "150700",
+          "offerCount": "3"
+        }
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          { "@type": "Question", "name": "¿Necesito instalar algo en la PC de la escuela?", "acceptedAnswer": { "@type": "Answer", "text": "No. Coopa funciona en el navegador desde cualquier dispositivo: la PC de la dirección, una notebook personal o el celular en la feria. Solo entrás con usuario y contraseña." } },
+          { "@type": "Question", "name": "¿Sirve si ya estoy llevando todo en Excel?", "acceptedAnswer": { "@type": "Answer", "text": "Sí, y es el caso más común. Te ayudamos a importar saldos iniciales, plan de cuentas y padrón de socios en el onboarding. A partir de ahí no necesitás Excel para llevar la cooperadora." } },
+          { "@type": "Question", "name": "¿Genera la PIA oficial que pide la inspección?", "acceptedAnswer": { "@type": "Answer", "text": "Sí. La PIA y los Libros Legales se generan con el formato que exige la normativa de la Provincia de Buenos Aires. La ecuación Saldo Próximo = Banco + Caja Chica se valida en tiempo real al cargar cada comprobante." } },
+          { "@type": "Question", "name": "¿Qué pasa con mis datos? ¿Son míos?", "acceptedAnswer": { "@type": "Answer", "text": "Tus datos son siempre de tu cooperadora. Podés exportarlos cuando quieras en Excel y PDF. Hacemos backup todos los días y trabajamos con cifrado en tránsito y en reposo." } },
+          { "@type": "Question", "name": "¿Cuánto tarda la implementación?", "acceptedAnswer": { "@type": "Answer", "text": "Para una cooperadora chica, una semana. Para una agraria con producción, ventas y contabilidad, entre dos y cuatro. Te acompañamos en cada paso, no te dejamos solo frente a la pantalla." } },
+          { "@type": "Question", "name": "¿Soporta varias cooperadoras desde el mismo usuario?", "acceptedAnswer": { "@type": "Answer", "text": "Sí. Un asesor o consejo escolar puede gestionar varias cooperadoras desde un mismo acceso, sin que los datos se mezclen entre ellas. Cada cooperadora es un espacio aislado." } }
+        ]
+      }
+    </script>
   </head>
-  <body>
+  <body class="home">
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
 
     <!-- ============ NAV ============ -->
     <header class="site-nav" id="siteNav" aria-label="Navegación principal">
@@ -46,7 +86,7 @@
         </button>
 
         <nav id="primaryNav" class="nav-links" aria-label="Secciones">
-          <a href="#producto">Producto</a>
+          <a href="#como-funciona">Cómo funciona</a>
           <a href="#modulos">Módulos</a>
           <a href="#roles">Para cada rol</a>
           <a href="#planes">Planes</a>
@@ -60,199 +100,280 @@
     <main id="contenido">
       <!-- ============ HERO ============ -->
       <section class="hero" id="producto" aria-labelledby="heroTitle">
-        <div class="hero-bg" aria-hidden="true"></div>
-        <div class="container hero-grid">
-          <div class="hero-copy reveal">
-            <span class="eyebrow">Para cooperadoras escolares</span>
-            <h1 id="heroTitle">Tu cooperadora, <em>ordenada de una vez.</em></h1>
-            <p class="lede">
+        <div class="container hero-inner">
+          <p class="hero-masthead" data-hero>
+            <span>Software de gestión para cooperadoras escolares</span>
+            <span class="hero-masthead-rule" aria-hidden="true"></span>
+            <a href="#provincia">Provincia de Buenos Aires</a>
+          </p>
+
+          <h1 id="heroTitle" data-split>Tu cooperadora, <em>ordenada de una vez.</em></h1>
+
+          <div class="hero-foot">
+            <p class="lede" data-hero>
               Cargás una vez. La PIA, los Libros y la rendición se arman solas.
             </p>
-            <div class="hero-actions">
-              <a href="#contacto" class="btn btn-primary">Agendá tu demo gratis</a>
-              <a href="#como-funciona" class="btn btn-ghost">
-                Ver cómo funciona
+            <div class="hero-actions" data-hero>
+              <a href="#contacto" class="btn btn-primary btn-lg" data-magnetic>
+                Agendá tu demo gratis
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
               </a>
+              <a href="#como-funciona" class="text-link">Ver cómo funciona</a>
+              <p class="hero-fine">30 minutos por videollamada, sin compromiso.</p>
             </div>
-            <ul class="hero-trust">
-              <li>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
-                PIA y Libros en formato oficial PBA
-              </li>
-              <li>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
-                Demo de 30 min, sin compromiso
-              </li>
-              <li>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
-                Te acompañamos en el alta de datos
-              </li>
-            </ul>
           </div>
+        </div>
 
-          <!-- Hero media: video real del producto -->
-          <div class="hero-media" aria-hidden="true">
-            <div class="app-shot app-shot-video reveal">
-              <video autoplay muted loop playsinline preload="metadata" poster="src/assets/images/dashboard.png">
-                <source src="src/assets/videos/coopa-demo.mp4" type="video/mp4" />
+        <!-- Producto en primer plano -->
+        <div class="container hero-stage-wrap">
+          <div class="hero-stage" id="heroStage">
+            <div class="window window-bare" id="heroWindow">
+              <video class="window-media" muted loop playsinline preload="none" data-autoplay
+                poster="/src/assets/videos/hero-loop-poster.jpg"
+                aria-label="Recorrido animado por Coopa: se carga un comprobante y la PIA se actualiza sola">
+                <source src="/src/assets/videos/hero-loop.webm" type="video/webm" />
+                <source src="/src/assets/videos/hero-loop.mp4" type="video/mp4" />
               </video>
-              <span class="media-pill">
-                <span class="media-pill-dot"></span>
-                En vivo
-              </span>
             </div>
           </div>
+          <p class="media-note">Datos de una cooperadora de ejemplo.</p>
         </div>
       </section>
 
       <!-- ============ PRUEBA SOCIAL ============ -->
-      <section class="proof reveal" aria-label="Quiénes usan Coopa">
-        <div class="container proof-inner">
-          <p class="proof-label">Ya ordena la administración de una cooperadora bonaerense</p>
+      <section class="proof" aria-label="Quiénes usan Coopa">
+        <div class="container proof-inner reveal">
           <div class="proof-client">
-            <img src="src/assets/clientes/nicanor-ezeyza.jpg" alt="Escudo de la Cooperadora Nicanor Ezeyza, Coronel Vidal" class="proof-logo" width="72" height="72" loading="lazy" />
-            <span class="proof-name">Cooperadora Nicanor Ezeyza · Coronel Vidal</span>
+            <img src="/src/assets/clientes/nicanor-ezeyza.jpg" alt="Escudo de la Cooperadora Nicanor Ezeyza, Coronel Vidal" class="proof-logo" width="72" height="72" loading="lazy" />
+            <div>
+              <p class="proof-label">Ya ordena la administración de una cooperadora bonaerense</p>
+              <p class="proof-name">Cooperadora Nicanor Ezeyza · Coronel Vidal</p>
+              <p class="proof-note">En producción, no en piloto: PIA, tesorería y libros legales reales, mes a mes.</p>
+            </div>
           </div>
-          <p class="proof-note">En producción, no en piloto: PIA, tesorería y libros legales reales, mes a mes.</p>
+          <ul class="proof-facts">
+            <li>
+              <strong>Formato oficial</strong>
+              <span>PIA y Libros Legales como los pide la Provincia</span>
+            </li>
+            <li>
+              <strong>Alta acompañada</strong>
+              <span>Cargamos con vos los saldos iniciales</span>
+            </li>
+            <li>
+              <strong>100&nbsp;% web</strong>
+              <span>Sin instalar nada, desde la PC o el celular</span>
+            </li>
+          </ul>
         </div>
       </section>
 
-      <!-- ============ CÓMO FUNCIONA ============ -->
-      <section class="section" id="como-funciona" aria-labelledby="comoTitulo">
+      <!-- ============ ANTES / CON COOPA ============ -->
+      <section class="section compare" aria-labelledby="compareTitulo">
+        <div class="container">
+          <header class="section-head reveal">
+            <span class="eyebrow">El cambio</span>
+            <h2 id="compareTitulo">De tres planillas y un cuaderno <em>a una sola carga.</em></h2>
+          </header>
+
+          <div class="compare-grid">
+            <article class="compare-card compare-before reveal">
+              <h3>Hoy</h3>
+              <div class="paper-stack" aria-hidden="true">
+                <span class="paper paper-1">Caja chica — marzo.xlsx</span>
+                <span class="paper paper-2">Cuaderno de la tesorera</span>
+                <span class="paper paper-3">Grupo de WhatsApp «Cooperadora»</span>
+                <span class="paper paper-4">PIA borrador (3) FINAL.xlsx</span>
+              </div>
+              <ul class="compare-list">
+                <li>Cada dato se pasa a mano dos o tres veces.</li>
+                <li>La PIA se arma contra reloj antes de la inspección.</li>
+                <li>Si cambia la tesorera, se pierde el hilo.</li>
+              </ul>
+            </article>
+
+            <div class="compare-arrow reveal" aria-hidden="true">
+              <svg width="56" height="24" viewBox="0 0 56 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h50M42 3l10 9-10 9"/></svg>
+            </div>
+
+            <article class="compare-card compare-after reveal">
+              <h3>Con Coopa</h3>
+              <div class="flow" aria-hidden="true">
+                <span class="flow-node flow-source">1 comprobante</span>
+                <span class="flow-lines">
+                  <svg viewBox="0 0 200 60" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path class="draw" d="M100 0 C100 34 33.3 26 33.3 60"/><path class="draw" d="M100 0 V60"/><path class="draw" d="M100 0 C100 34 166.7 26 166.7 60"/></svg>
+                </span>
+                <span class="flow-targets">
+                  <span class="flow-node">Caja y banco</span>
+                  <span class="flow-node">PIA</span>
+                  <span class="flow-node">Libros</span>
+                </span>
+              </div>
+              <ul class="compare-list">
+                <li>Cargás una vez y los datos viajan solos.</li>
+                <li>La PIA está al día todos los días, no solo a fin de mes.</li>
+                <li>Todo queda registrado, con roles y permisos.</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ CÓMO FUNCIONA (scroll story) ============ -->
+      <section class="section how" id="como-funciona" aria-labelledby="comoTitulo">
         <div class="container">
           <header class="section-head reveal">
             <span class="eyebrow">Cómo funciona</span>
-            <h2 id="comoTitulo">Tres pasos. Cero planillas paralelas.</h2>
+            <h2 id="comoTitulo">Tres pasos. <em>Cero planillas paralelas.</em></h2>
             <p class="section-sub">Pensado para que la tesorera de la cooperadora se sienta en casa, sin saber contabilidad.</p>
           </header>
 
-          <ol class="steps reveal">
-            <li class="step">
-              <span class="step-node" aria-hidden="true">1</span>
-              <h3>Cargás un comprobante con su categoría PIA</h3>
-              <p>Una factura, un recibo, un ticket. Coopa ya tiene el plan PIA cargado y te sugiere la categoría correcta.</p>
-            </li>
-            <li class="step">
-              <span class="step-node" aria-hidden="true">2</span>
-              <h3>Coopa actualiza caja, banco, cuentas y stock</h3>
-              <p>El mismo movimiento impacta en tesorería, en la cuenta corriente del proveedor y en el stock si corresponde.</p>
-            </li>
-            <li class="step">
-              <span class="step-node" aria-hidden="true">3</span>
-              <h3>La PIA, los Libros y los reportes se generan solos</h3>
-              <p>A fin de mes no armás nada: descargás. Listo para llevar a la inspección o a la comisión directiva.</p>
-            </li>
-          </ol>
+          <div class="how-grid" id="howGrid">
+            <ol class="how-steps">
+              <li class="how-step is-active" data-step="0">
+                <span class="how-num" aria-hidden="true">01</span>
+                <h3>Cargás un comprobante con su categoría PIA</h3>
+                <p>Una factura, un recibo, un ticket. Coopa ya tiene el plan PIA cargado y te sugiere la categoría correcta.</p>
+              </li>
+              <li class="how-step" data-step="1">
+                <span class="how-num" aria-hidden="true">02</span>
+                <h3>Coopa actualiza caja, banco, cuentas y stock</h3>
+                <p>El mismo movimiento impacta en tesorería, en la cuenta corriente del proveedor y en el stock si corresponde.</p>
+              </li>
+              <li class="how-step" data-step="2">
+                <span class="how-num" aria-hidden="true">03</span>
+                <h3>La PIA, los Libros y los reportes se generan solos</h3>
+                <p>A fin de mes no armás nada: descargás. Listo para llevar a la inspección o a la comisión directiva.</p>
+              </li>
+            </ol>
+
+            <div class="how-stage" aria-hidden="true">
+              <div class="how-stage-inner">
+                <div class="how-clip is-active" data-clip="0">
+                  <video muted loop playsinline preload="none" data-autoplay poster="/src/assets/videos/paso-1-poster.jpg">
+                    <source src="/src/assets/videos/paso-1.webm" type="video/webm" />
+                    <source src="/src/assets/videos/paso-1.mp4" type="video/mp4" />
+                  </video>
+                </div>
+                <div class="how-clip" data-clip="1">
+                  <video muted loop playsinline preload="none" data-autoplay poster="/src/assets/videos/paso-2-poster.jpg">
+                    <source src="/src/assets/videos/paso-2.webm" type="video/webm" />
+                    <source src="/src/assets/videos/paso-2.mp4" type="video/mp4" />
+                  </video>
+                </div>
+                <div class="how-clip" data-clip="2">
+                  <video muted loop playsinline preload="none" data-autoplay poster="/src/assets/videos/paso-3-poster.jpg">
+                    <source src="/src/assets/videos/paso-3.webm" type="video/webm" />
+                    <source src="/src/assets/videos/paso-3.mp4" type="video/mp4" />
+                  </video>
+                </div>
+                <div class="how-progress"><span></span><span></span><span></span></div>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
-      <!-- ============ MÓDULOS (CARRUSEL) ============ -->
-      <section class="section" id="modulos" aria-labelledby="modulosTitulo">
+      <!-- ============ MÓDULOS (bento) ============ -->
+      <section class="section section-soft" id="modulos" aria-labelledby="modulosTitulo">
         <div class="container">
           <header class="section-head reveal">
             <span class="eyebrow">Módulos</span>
             <h2 id="modulosTitulo">Todo lo que tu cooperadora necesita.</h2>
-            <p class="section-sub">Nueve módulos integrados. Cargás una vez, los datos viajan donde tienen que ir.</p>
+            <p class="section-sub">Módulos integrados. Cargás una vez, los datos viajan donde tienen que ir.</p>
           </header>
 
-          <div class="carousel reveal" id="modulesCarousel" aria-roledescription="carrusel" aria-label="Módulos de Coopa">
-            <div class="carousel-viewport">
-              <ul class="carousel-track" id="carouselTrack">
-                <li class="carousel-slide" role="group" aria-label="1 de 7">
-                  <figure class="slide-card">
-                    <div class="slide-media app-shot"><img src="src/assets/images/dashboard.png" alt="Panel de control con KPIs de tesorería" /></div>
-                    <figcaption>
-                      <span class="eyebrow eyebrow-sm">Panel</span>
-                      <h3>Tablero principal</h3>
-                      <p>Caja, banco, ejecución PIA y vencimientos en una sola vista. Pensado para que la dirección entienda en 30 segundos.</p>
-                    </figcaption>
-                  </figure>
-                </li>
+          <ul class="bento" data-stagger>
+            <li class="bento-card bento-7">
+              <div class="bento-copy">
+                <span class="eyebrow eyebrow-sm">Comprobantes</span>
+                <h3>El corazón del sistema</h3>
+                <p>Cada factura o recibo se carga una vez con su categoría PIA y dispara caja, banco, cuenta corriente y stock.</p>
+              </div>
+              <div class="bento-shot"><img src="/src/assets/capturas/02-comprobantes.webp" alt="Listado de comprobantes con categorías PIA" width="2880" height="1720" loading="lazy" /></div>
+            </li>
 
-                <li class="carousel-slide" role="group" aria-label="2 de 7">
-                  <figure class="slide-card">
-                    <div class="slide-media app-shot"><img src="src/assets/images/comprobantes.png" alt="Listado de comprobantes con categorías PIA" /></div>
-                    <figcaption>
-                      <span class="eyebrow eyebrow-sm">Comprobantes</span>
-                      <h3>El corazón del sistema</h3>
-                      <p>Cada factura o recibo se carga una vez con su categoría PIA y dispara caja, banco, cuenta corriente y stock.</p>
-                    </figcaption>
-                  </figure>
-                </li>
+            <li class="bento-card bento-5 bento-accent">
+              <div class="bento-copy">
+                <span class="eyebrow eyebrow-sm eyebrow-on-dark">PIA</span>
+                <h3>Planilla integrada y armada sola</h3>
+                <p>La ecuación Saldo Próximo = Banco + Caja Chica se valida en tiempo real. Lista para la inspección.</p>
+              </div>
+              <div class="bento-shot"><img src="/src/assets/capturas/04-pia.webp" alt="PIA generada automáticamente con entradas y salidas" width="2276" height="1400" loading="lazy" /></div>
+            </li>
 
-                <li class="carousel-slide" role="group" aria-label="3 de 7">
-                  <figure class="slide-card">
-                    <div class="slide-media app-shot"><img src="src/assets/images/PIA.png" alt="PIA generada automáticamente con ecuación validada" /></div>
-                    <figcaption>
-                      <span class="eyebrow eyebrow-sm">PIA</span>
-                      <h3>Planilla integrada y armada sola</h3>
-                      <p>La ecuación Saldo Próximo = Banco + Caja Chica se valida en tiempo real. Lista para la inspección.</p>
-                    </figcaption>
-                  </figure>
-                </li>
+            <li class="bento-card bento-4">
+              <div class="bento-copy">
+                <span class="eyebrow eyebrow-sm">Tesorería</span>
+                <h3>Caja chica, banco y cheques</h3>
+                <p>Cada movimiento con su saldo al día, depósitos pendientes y conciliación a la vista.</p>
+              </div>
+              <div class="bento-shot"><img src="/src/assets/capturas/06-banco.webp" alt="Movimientos de banco con saldo" width="2880" height="1720" loading="lazy" /></div>
+            </li>
 
-                <li class="carousel-slide" role="group" aria-label="4 de 7">
-                  <figure class="slide-card">
-                    <div class="slide-media app-shot"><img src="src/assets/images/asientos.png" alt="Libro de asientos contables generados automáticamente" /></div>
-                    <figcaption>
-                      <span class="eyebrow eyebrow-sm">Contabilidad</span>
-                      <h3>Asientos automáticos</h3>
-                      <p>Plan de cuentas, libro diario, mayor, bienes de uso y ajuste por inflación. El contador entra una vez y audita.</p>
-                    </figcaption>
-                  </figure>
-                </li>
+            <li class="bento-card bento-4">
+              <div class="bento-copy">
+                <span class="eyebrow eyebrow-sm">Cuentas corrientes</span>
+                <h3>Proveedores y clientes</h3>
+                <p>Sabés cuánto debés y cuánto te deben, sin planillas aparte.</p>
+              </div>
+              <div class="bento-shot"><img src="/src/assets/capturas/07-cuentas-corrientes.webp" alt="Cuentas corrientes de proveedores y clientes" width="2880" height="1720" loading="lazy" /></div>
+            </li>
 
-                <li class="carousel-slide" role="group" aria-label="5 de 7">
-                  <figure class="slide-card">
-                    <div class="slide-media app-shot"><img src="src/assets/images/plan_de_cuentas.png" alt="Plan de cuentas Coopa" /></div>
-                    <figcaption>
-                      <span class="eyebrow eyebrow-sm">Plan de cuentas</span>
-                      <h3>Estructura lista para cooperadoras</h3>
-                      <p>Pre-cargado según normativa PBA. Lo adaptás a tu escuela y empezás a trabajar el mismo día.</p>
-                    </figcaption>
-                  </figure>
-                </li>
+            <li class="bento-card bento-4">
+              <div class="bento-copy">
+                <span class="eyebrow eyebrow-sm">Socios y cuotas</span>
+                <h3>Padrón siempre al día</h3>
+                <p>Emisión de cuotas, seguimiento de cobranza y conciliación con tesorería en una sola plataforma.</p>
+              </div>
+              <div class="bento-shot"><img src="/src/assets/capturas/08-socios-y-cuotas.webp" alt="Padrón de socios y cuotas" width="2880" height="1720" loading="lazy" /></div>
+            </li>
 
-                <li class="carousel-slide" role="group" aria-label="6 de 7">
-                  <figure class="slide-card">
-                    <div class="slide-media app-shot"><img src="src/assets/images/socios_cuotas.png" alt="Padrón de socios y cuotas" /></div>
-                    <figcaption>
-                      <span class="eyebrow eyebrow-sm">Socios y cuotas</span>
-                      <h3>Padrón siempre al día</h3>
-                      <p>Emisión de cuotas, seguimiento de cobranza y conciliación con tesorería en una sola plataforma.</p>
-                    </figcaption>
-                  </figure>
-                </li>
+            <li class="bento-card bento-4">
+              <div class="bento-copy">
+                <span class="eyebrow eyebrow-sm">Contabilidad</span>
+                <h3>Asientos automáticos</h3>
+                <p>Plan de cuentas, libro diario, mayor, bienes de uso y ajuste por inflación. El contador entra una vez y audita.</p>
+              </div>
+              <div class="bento-shot"><img src="/src/assets/capturas/11-asientos.webp" alt="Libro de asientos contables generados automáticamente" width="2880" height="1720" loading="lazy" /></div>
+            </li>
 
-                <li class="carousel-slide" role="group" aria-label="7 de 7">
-                  <figure class="slide-card">
-                    <div class="slide-media app-shot"><img src="src/assets/images/datos_asamblea.png" alt="Datos de asamblea y comisión directiva" /></div>
-                    <figcaption>
-                      <span class="eyebrow eyebrow-sm">Asambleas</span>
-                      <h3>Comisión directiva y actas</h3>
-                      <p>Datos de comisión, libros de actas y documentación lista para presentar cuando lo pidan.</p>
-                    </figcaption>
-                  </figure>
-                </li>
-              </ul>
-            </div>
+            <li class="bento-card bento-4">
+              <div class="bento-copy">
+                <span class="eyebrow eyebrow-sm">Panel</span>
+                <h3>Tablero principal</h3>
+                <p>Caja, banco y comprobantes del mes en una sola vista. Pensado para que la dirección entienda en 30 segundos.</p>
+              </div>
+              <div class="bento-shot"><img src="/src/assets/capturas/01-panel-de-control.webp" alt="Panel de control con indicadores de tesorería" width="2880" height="1720" loading="lazy" /></div>
+            </li>
 
-            <div class="carousel-controls">
-              <button type="button" class="carousel-btn" data-dir="-1" aria-label="Módulo anterior">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
-              </button>
-              <div class="carousel-dots" id="carouselDots" role="tablist" aria-label="Ir a módulo"></div>
-              <button type="button" class="carousel-btn" data-dir="1" aria-label="Módulo siguiente">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
-              </button>
-            </div>
+            <li class="bento-card bento-4">
+              <div class="bento-copy">
+                <span class="eyebrow eyebrow-sm">Guías de uso</span>
+                <h3>¿Cómo se hace?</h3>
+                <p>Guías paso a paso dentro del sistema, escritas para quien no sabe contabilidad.</p>
+              </div>
+              <div class="bento-shot"><img src="/src/assets/capturas/12-guias-de-uso.webp" alt="Guías de uso dentro de Coopa" width="2880" height="1720" loading="lazy" /></div>
+            </li>
+          </ul>
+
+          <div class="bento-more reveal">
+            <span>Y además, según tu plan:</span>
+            <ul>
+              <li>Ventas y punto de venta</li>
+              <li>Facturación fiscal con CAE</li>
+              <li>Producción y stock</li>
+              <li>Módulo Tambero</li>
+              <li>Liquidación de sueldos</li>
+              <li>Acuerdos y entregas</li>
+            </ul>
           </div>
+          <p class="media-note">Capturas con datos de una cooperadora de ejemplo.</p>
         </div>
       </section>
 
       <!-- ============ ROLES (TABS) ============ -->
-      <section class="section section-soft" id="roles" aria-labelledby="rolesTitulo">
+      <section class="section" id="roles" aria-labelledby="rolesTitulo">
         <div class="container">
           <header class="section-head reveal">
             <span class="eyebrow">Para cada rol</span>
@@ -281,7 +402,7 @@
                   </ul>
                 </div>
                 <div class="role-shot" aria-hidden="true">
-                  <div class="app-shot"><img src="src/assets/images/comprobantes.png" alt="" loading="lazy" /></div>
+                  <div class="window window-sm"><img src="/src/assets/capturas/05-caja-chica.webp" alt="" loading="lazy" /></div>
                 </div>
               </div>
 
@@ -297,7 +418,7 @@
                   </ul>
                 </div>
                 <div class="role-shot" aria-hidden="true">
-                  <div class="app-shot"><img src="src/assets/images/dashboard.png" alt="" loading="lazy" /></div>
+                  <div class="window window-sm"><img src="/src/assets/capturas/02-comprobantes.webp" alt="" loading="lazy" /></div>
                 </div>
               </div>
 
@@ -313,7 +434,7 @@
                   </ul>
                 </div>
                 <div class="role-shot" aria-hidden="true">
-                  <div class="app-shot"><img src="src/assets/images/asientos.png" alt="" loading="lazy" /></div>
+                  <div class="window window-sm"><img src="/src/assets/capturas/11-asientos.webp" alt="" loading="lazy" /></div>
                 </div>
               </div>
 
@@ -329,10 +450,70 @@
                   </ul>
                 </div>
                 <div class="role-shot" aria-hidden="true">
-                  <div class="app-shot"><img src="src/assets/images/datos_asamblea.png" alt="" loading="lazy" /></div>
+                  <div class="window window-sm"><img src="/src/assets/capturas/01-panel-de-control.webp" alt="" loading="lazy" /></div>
                 </div>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ VIDEO EXPLICATIVO ============ -->
+      <section class="section showcase" id="video" aria-labelledby="videoTitulo">
+        <div class="container">
+          <header class="section-head reveal">
+            <span class="eyebrow eyebrow-on-dark">Coopa en 45 segundos</span>
+            <h2 id="videoTitulo">Miralo andar <em>antes de la demo.</em></h2>
+            <p class="section-sub">Un recorrido corto: del comprobante a la PIA lista para presentar.</p>
+          </header>
+
+          <div class="player reveal" id="player">
+            <video id="playerVideo" playsinline preload="none" poster="/src/assets/videos/explicativo-poster.jpg" aria-label="Video explicativo de Coopa, sin sonido, con textos en pantalla">
+              <source src="/src/assets/videos/explicativo.webm" type="video/webm" />
+              <source src="/src/assets/videos/explicativo.mp4" type="video/mp4" />
+            </video>
+            <button type="button" class="player-btn" id="playerBtn" aria-label="Reproducir el video">
+              <span class="player-btn-ring" aria-hidden="true"></span>
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5z"/></svg>
+            </button>
+          </div>
+          <p class="media-note media-note-on-dark">Video sin sonido. Datos de una cooperadora de ejemplo.</p>
+        </div>
+      </section>
+
+      <!-- ============ PROVINCIA ============ -->
+      <section class="section province" id="provincia" aria-labelledby="provinciaTitulo">
+        <div class="container province-grid">
+          <div class="province-copy reveal">
+            <span class="eyebrow">Toda la provincia</span>
+            <h2 id="provinciaTitulo">Hecho en Buenos Aires, <em>para los 135 distritos.</em></h2>
+            <p class="section-sub">Coopa nació adentro de una cooperadora bonaerense y habla su idioma: PIA, Libros Legales, entornos formativos, Consejo Escolar. Estés en el conurbano o en un pueblo del interior, trabajamos igual.</p>
+          </div>
+          <ul class="province-facts" data-stagger>
+            <li>
+              <span class="fact-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>
+              <h3>Demo y alta por videollamada</h3>
+              <p>No hace falta que viajemos ni que viajes: 30 minutos frente a la pantalla y arrancamos.</p>
+            </li>
+            <li>
+              <span class="fact-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 14l2 2 4-4"/></svg></span>
+              <h3>La misma normativa, resuelta</h3>
+              <p>El formato oficial es uno solo para toda la provincia. Ya viene cargado.</p>
+            </li>
+            <li>
+              <span class="fact-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.8 7L4 20l1.1-4.6A8 8 0 1 1 21 12z"/></svg></span>
+              <h3>Soporte por WhatsApp</h3>
+              <p>Le escribís a una persona, en el canal que ya usa tu comisión.</p>
+            </li>
+          </ul>
+        </div>
+
+        <div class="marquee" aria-hidden="true">
+          <div class="marquee-row" data-marquee="1">
+            <span>La Plata</span><span>Mar del Plata</span><span>Bahía Blanca</span><span>Tandil</span><span class="is-home">Coronel Vidal</span><span>Olavarría</span><span>Junín</span><span>Pergamino</span><span>Azul</span><span>Chascomús</span><span>Necochea</span><span>Luján</span><span>Balcarce</span><span>Tres Arroyos</span>
+          </div>
+          <div class="marquee-row" data-marquee="-1">
+            <span>Quilmes</span><span>San Nicolás</span><span>Trenque Lauquen</span><span>Dolores</span><span>Lobos</span><span>Chivilcoy</span><span>Bragado</span><span>Pehuajó</span><span>Zárate</span><span>Mercedes</span><span>Saladillo</span><span>Ayacucho</span><span>Lomas de Zamora</span><span>Carmen de Patagones</span>
           </div>
         </div>
       </section>
@@ -602,13 +783,20 @@
         </div>
       </section>
 
-      <!-- ============ CONTACT FORM ============ -->
+      <!-- ============ CONTACTO ============ -->
       <section class="contact" id="contacto" aria-labelledby="contactoTitulo">
+        <div class="contact-bg" aria-hidden="true"></div>
         <div class="container contact-grid">
           <div class="contact-copy reveal">
             <span class="eyebrow eyebrow-on-dark">Empezá hoy</span>
             <h2 id="contactoTitulo">Contanos de tu cooperadora.</h2>
             <p>Dejanos tus datos y te escribimos para coordinar una demo de 30 minutos. Sin compromiso.</p>
+
+            <a class="btn btn-wa btn-lg" data-magnetic href="https://wa.me/5492235578922?text=Hola%2C%20quiero%20agendar%20una%20demo%20de%20Coopa" target="_blank" rel="noopener">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.2 4.74 1.2h.004c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 1.67c2.2 0 4.26.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.82c0 4.54-3.7 8.24-8.24 8.24-1.48 0-2.93-.4-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24zm4.52 9.72c-.06-.1-.22-.16-.46-.28-.24-.12-1.43-.7-1.65-.78-.22-.08-.38-.12-.54.12-.16.24-.62.78-.76.94-.14.16-.28.18-.52.06-.24-.12-1.02-.38-1.94-1.2-.72-.64-1.2-1.43-1.34-1.67-.14-.24-.02-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.2-.48-.4-.41-.54-.42-.14-.01-.3-.01-.46-.01-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2 0 1.18.86 2.32.98 2.48.12.16 1.7 2.6 4.12 3.64.58.25 1.03.4 1.38.51.58.18 1.11.16 1.53.1.47-.07 1.43-.58 1.63-1.15.2-.57.2-1.06.14-1.15z"/></svg>
+              Agendar por WhatsApp
+            </a>
+
             <ul class="contact-meta">
               <li>
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
@@ -622,26 +810,28 @@
             <input type="hidden" name="_template" value="table" />
             <input type="hidden" name="_captcha" value="false" />
             <input type="hidden" name="_next" value="https://coopa.com.ar/?ok=1" />
-            <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="hp-field" />
+            <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="hp-field" aria-hidden="true" />
+
+            <p class="form-title">O dejanos tus datos</p>
 
             <div class="field">
               <label for="cf-nombre">Nombre y apellido</label>
-              <input type="text" id="cf-nombre" name="nombre" required placeholder="Tu nombre" />
+              <input type="text" id="cf-nombre" name="nombre" required autocomplete="name" placeholder="Tu nombre" />
             </div>
 
             <div class="field">
               <label for="cf-cooperadora">Cooperadora / escuela</label>
-              <input type="text" id="cf-cooperadora" name="cooperadora" placeholder="Ej: Escuela Agraria Nicanor Ezeyza" />
+              <input type="text" id="cf-cooperadora" name="cooperadora" autocomplete="organization" placeholder="Ej: Escuela Agraria Nicanor Ezeyza" />
             </div>
 
             <div class="field-row">
               <div class="field">
                 <label for="cf-email">Email</label>
-                <input type="email" id="cf-email" name="email" required placeholder="tu@email.com" />
+                <input type="email" id="cf-email" name="email" required autocomplete="email" placeholder="tu@email.com" />
               </div>
               <div class="field">
                 <label for="cf-tel">Teléfono <span class="opt">(opcional)</span></label>
-                <input type="tel" id="cf-tel" name="telefono" placeholder="+54 221 ..." />
+                <input type="tel" id="cf-tel" name="telefono" autocomplete="tel" placeholder="+54 221 ..." />
               </div>
             </div>
 
