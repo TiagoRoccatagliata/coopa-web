@@ -1,7 +1,7 @@
 /* Coopa — hoja de entrada. Los estilos viven en src/styles/.
    IMPORTANTE: el sitio se publica tal cual, sin compilar. Solo rutas relativas,
    nada de paquetes de npm. */
-@import './src/styles/fonts.css';
-@import './src/styles/base.css';
-@import './src/styles/landing.css';
-@import './src/styles/legal.css';
+@import './src/styles/fonts.css?v=20261221';
+@import './src/styles/base.css?v=20261221';
+@import './src/styles/landing.css?v=20261221';
+@import './src/styles/legal.css?v=20261221';
