@@ -26,9 +26,15 @@
       // Activa las animaciones solo si hay JS y el usuario no pidió menos movimiento.
       if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         document.documentElement.classList.add('motion');
+        // Red de seguridad: si el JS de animaciones no arrancó (falló la carga o quedó
+        // una versión vieja en caché), se muestra todo el contenido igual.
+        setTimeout(function () {
+          var root = document.documentElement;
+          if (!root.classList.contains('motion-ready')) root.classList.remove('motion');
+        }, 4000);
       }
     </script>
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="styles.css?v=20261221" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -942,6 +948,6 @@
       </div>
     </div>
 
-    <script type="module" src="/main.js"></script>
+    <script type="module" src="/main.js?v=20261221"></script>
   </body>
 </html>
